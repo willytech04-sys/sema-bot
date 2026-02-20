@@ -32,6 +32,7 @@
   --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
   --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
   --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+  --base-font-size: 16px;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -40,6 +41,7 @@ body {
   background: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  font-size: var(--base-font-size);
   line-height: 1.6;
   overflow-x: hidden;
 }
@@ -340,7 +342,7 @@ body::before {
   transition: all 0.2s;
   font-size: 0.9rem;
   font-weight: 500;
-}index.html
+}
 .sidebar-item:hover {
   background: var(--bg-tertiary);
   color: var(--text-primary);
@@ -688,6 +690,293 @@ body::before {
     grid-template-columns: 1fr;
   }
 }
+
+/* Chat Interface */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 200px);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chat-message {
+  display: flex;
+  gap: 12px;
+  max-width: 80%;
+  animation: slideUp 0.3s ease;
+}
+
+.chat-message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.chat-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.chat-bubble {
+  background: var(--bg-tertiary);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.chat-message.user .chat-bubble {
+  background: rgba(6, 182, 212, 0.15);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.chat-message.bot .chat-bubble {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+}
+
+.chat-input-container {
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-tertiary);
+}
+
+.chat-input-wrapper {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.chat-input {
+  flex: 1;
+  min-height: 48px;
+  max-height: 120px;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  resize: none;
+  transition: all 0.2s;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--text-muted);
+  border-radius: 50%;
+  animation: typingBounce 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-8px); }
+}
+
+/* Profile card */
+.profile-card {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(167, 139, 250, 0.1));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+  animation: bgRotate 15s linear infinite;
+}
+
+.profile-avatar-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  margin: 0 auto 20px;
+  border: 4px solid var(--bg-card);
+  position: relative;
+  z-index: 1;
+}
+
+/* Blockchain styles */
+.blockchain-card {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.1));
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.balance-display {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--warning), #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 16px 0;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  transition: all 0.2s;
+}
+
+.transaction-item:hover {
+  background: var(--bg-card);
+  border-color: var(--text-muted);
+}
+
+/* 2FA Modal */
+.otp-input-group {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+.otp-input {
+  width: 50px;
+  height: 60px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  transition: all 0.2s;
+}
+
+.otp-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+/* Download section */
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.download-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.download-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(6, 182, 212, 0.15);
+}
+
+.download-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.download-platform {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.download-version {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+}
+
+/* Quick suggestions */
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.suggestion-chip {
+  padding: 8px 16px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.suggestion-chip:hover {
+  background: rgba(6, 182, 212, 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
 </style>
 </head>
 <body>
@@ -768,11 +1057,21 @@ const mockAPI = {
       logger.security('User login attempt', { email });
       return { 
         success: true, 
+        requires2FA: true,
         user: { id: 1, email, name: 'John Doe', role: 'admin' },
         token: 'mock-jwt-token-' + Date.now()
       };
     }
     throw new Error('Invalid credentials');
+  },
+  
+  verify2FA: async (code) => {
+    await new Promise(r => setTimeout(r, 800));
+    if (code === '123456' || code.length === 6) {
+      logger.security('2FA verification successful', { code });
+      return { success: true };
+    }
+    throw new Error('Invalid 2FA code');
   },
   
   getDashboardStats: async () => {
@@ -819,6 +1118,56 @@ const mockAPI = {
       watermarkFree: true,
       verifiedByLLMs: ['GPT-4o', 'Claude-3.5']
     };
+  },
+  
+  sendBotMessage: async (message) => {
+    await new Promise(r => setTimeout(r, 1000 + Math.random() * 1000));
+    logger.info('Bot message sent', { message });
+    
+    // Simulate intelligent responses
+    const responses = {
+      'help': 'I can help you with job applications, CV generation, safety reports, and Chama-Chain DeFi. What would you like to do?',
+      'apply': 'I can help you apply to jobs! Tell me: What type of position are you looking for? Which platforms should I target (LinkedIn, Indeed, Upwork)?',
+      'cv': 'I can generate a watermark-free, ATS-optimized CV verified by multiple AI models. Would you like to create one now?',
+      'status': `You have 89 active job applications. Your success rate is 68.5%. Would you like to see detailed statistics?`,
+      'balance': 'Your Chama-Chain balance is 45,789.50 tokens. You have 3 pending milestone releases. Would you like more details?',
+      default: `I understand you said: "${message}". I can help with job applications, CV building, safety reports, and financial management. How can I assist you today?`
+    };
+    
+    const key = Object.keys(responses).find(k => message.toLowerCase().includes(k));
+    return { 
+      message: responses[key] || responses.default,
+      suggestions: ['Apply to jobs', 'Generate CV', 'Check balance', 'View stats']
+    };
+  },
+  
+  getChamaBalance: async () => {
+    await new Promise(r => setTimeout(r, 600));
+    return {
+      balance: 45789.50,
+      currency: 'CHAMA',
+      locked: 35000.00,
+      available: 10789.50,
+      pendingReleases: 3,
+      nextMilestone: 'Exam Week',
+      daysUntilRelease: 12
+    };
+  },
+  
+  getChamaTransactions: async () => {
+    await new Promise(r => setTimeout(r, 800));
+    return [
+      { id: 1, type: 'deposit', amount: 5000, date: new Date(Date.now() - 86400000 * 2).toISOString(), status: 'completed' },
+      { id: 2, type: 'deposit', amount: 3000, date: new Date(Date.now() - 86400000 * 5).toISOString(), status: 'completed' },
+      { id: 3, type: 'withdrawal', amount: 2000, date: new Date(Date.now() - 86400000 * 10).toISOString(), status: 'completed' },
+      { id: 4, type: 'deposit', amount: 4500, date: new Date(Date.now() - 86400000 * 15).toISOString(), status: 'completed' },
+    ];
+  },
+  
+  lockFunds: async (amount, milestone) => {
+    await new Promise(r => setTimeout(r, 1500));
+    logger.info('Funds locked', { amount, milestone });
+    return { success: true, txHash: '0x' + Math.random().toString(16).substr(2, 64) };
   }
 };
 
@@ -854,6 +1203,7 @@ const ToastContainer = ({ toasts }) => {
 const Sidebar = ({ currentView, setCurrentView, sidebarOpen, user }) => {
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: '📊' },
+    { id: 'bot', label: 'Internal Bot', icon: '🤖' },
     { id: 'applications', label: 'Applications', icon: '📝' },
     { id: 'cv-builder', label: 'CV Builder', icon: '📄' },
     { id: 'safety', label: 'Safety Reports', icon: '🛡️' },
@@ -1647,11 +1997,745 @@ const Settings = ({ addToast }) => {
   );
 };
 
+// Internal Bot Component
+const InternalBot = ({ addToast, user }) => {
+  const [messages, setMessages] = useState([
+    { 
+      id: 1, 
+      type: 'bot', 
+      text: `Hello ${user?.name || 'there'}! 👋 I'm your Sema-Bot assistant. I can help you with job applications, CV generation, safety reports, and financial management. What would you like to do today?`,
+      timestamp: new Date()
+    }
+  ]);
+  const [input, setInput] = useState('');
+  const [typing, setTyping] = useState(false);
+  const [suggestions, setSuggestions] = useState([
+    'Apply to jobs',
+    'Generate CV', 
+    'Check application status',
+    'View Chama balance'
+  ]);
+  const messagesEndRef = useRef(null);
+  
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+  
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+  
+  const sendMessage = async (text) => {
+    if (!text.trim()) return;
+    
+    const userMessage = {
+      id: Date.now(),
+      type: 'user',
+      text: text.trim(),
+      timestamp: new Date()
+    };
+    
+    setMessages(prev => [...prev, userMessage]);
+    setInput('');
+    setTyping(true);
+    
+    try {
+      const response = await mockAPI.sendBotMessage(text);
+      
+      setTimeout(() => {
+        const botMessage = {
+          id: Date.now() + 1,
+          type: 'bot',
+          text: response.message,
+          timestamp: new Date()
+        };
+        setMessages(prev => [...prev, botMessage]);
+        setSuggestions(response.suggestions || suggestions);
+        setTyping(false);
+      }, 1000);
+    } catch (err) {
+      logger.error('Bot message failed', err);
+      setTyping(false);
+      addToast('error', 'Error', 'Failed to get response from bot');
+    }
+  };
+  
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage(input);
+    }
+  };
+  
+  return (
+    <div>
+      <div className="grid grid-cols-3 gap-6 mb-6">
+        <div className="card">
+          <div className="text-sm text-muted mb-2">Conversations</div>
+          <div className="text-3xl font-bold text-accent">47</div>
+          <div className="text-xs text-success mt-1">↑ 12% this week</div>
+        </div>
+        <div className="card">
+          <div className="text-sm text-muted mb-2">Tasks Completed</div>
+          <div className="text-3xl font-bold text-success">156</div>
+          <div className="text-xs text-success mt-1">↑ 23% this week</div>
+        </div>
+        <div className="card">
+          <div className="text-sm text-muted mb-2">Response Time</div>
+          <div className="text-3xl font-bold text-purple">0.8s</div>
+          <div className="text-xs text-muted mt-1">Average</div>
+        </div>
+      </div>
+      
+      <div className="chat-container">
+        <div className="chat-messages">
+          {messages.map(msg => (
+            <div key={msg.id} className={`chat-message ${msg.type}`}>
+              <div className="chat-avatar">
+                {msg.type === 'bot' ? '🤖' : '👤'}
+              </div>
+              <div>
+                <div className="chat-bubble">{msg.text}</div>
+                <div className="text-xs text-muted mt-1" style={{ fontSize: '0.75rem' }}>
+                  {msg.timestamp.toLocaleTimeString()}
+                </div>
+              </div>
+            </div>
+          ))}
+          
+          {typing && (
+            <div className="chat-message bot">
+              <div className="chat-avatar">🤖</div>
+              <div className="chat-bubble">
+                <div className="typing-indicator">
+                  <div className="typing-dot"></div>
+                  <div className="typing-dot"></div>
+                  <div className="typing-dot"></div>
+                </div>
+              </div>
+            </div>
+          )}
+          
+          <div ref={messagesEndRef} />
+        </div>
+        
+        <div className="chat-suggestions">
+          {suggestions.map((suggestion, i) => (
+            <div 
+              key={i}
+              className="suggestion-chip"
+              onClick={() => sendMessage(suggestion)}
+            >
+              {suggestion}
+            </div>
+          ))}
+        </div>
+        
+        <div className="chat-input-container">
+          <div className="chat-input-wrapper">
+            <textarea
+              className="chat-input"
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              onKeyPress={handleKeyPress}
+              placeholder="Ask me anything about jobs, CVs, or your finances..."
+              rows="1"
+            />
+            <button 
+              className="btn btn-primary"
+              onClick={() => sendMessage(input)}
+              disabled={!input.trim() || typing}
+            >
+              <span>📤</span>
+              <span>Send</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Profile Component  
+const Profile = ({ user, addToast, onLogout }) => {
+  const [editing, setEditing] = useState(false);
+  const [twoFAEnabled, setTwoFAEnabled] = useState(false);
+  const [showQR, setShowQR] = useState(false);
+  const [profileData, setProfileData] = useState({
+    name: user?.name || '',
+    email: user?.email || '',
+    phone: '+1 234 567 8900',
+    location: 'Nairobi, Kenya',
+    bio: 'Software engineer passionate about automation and AI',
+    skills: 'Python, React, Machine Learning, Blockchain',
+    experience: '5 years',
+    education: 'BS Computer Science'
+  });
+  
+  const handleSave = () => {
+    logger.info('Profile updated', profileData);
+    addToast('success', 'Profile Updated', 'Your changes have been saved');
+    setEditing(false);
+  };
+  
+  const enable2FA = () => {
+    setShowQR(true);
+    logger.security('2FA setup initiated', { user: user?.email });
+  };
+  
+  const confirm2FA = () => {
+    setTwoFAEnabled(true);
+    setShowQR(false);
+    addToast('success', '2FA Enabled', 'Two-factor authentication is now active');
+    logger.security('2FA enabled', { user: user?.email });
+  };
+  
+  return (
+    <div className="grid grid-cols-3 gap-6">
+      <div className="col-span-1">
+        <div className="profile-card">
+          <div className="profile-avatar-large">
+            {user?.name?.charAt(0) || '👤'}
+          </div>
+          <h2 className="text-2xl font-bold mb-2">{profileData.name}</h2>
+          <p className="text-secondary mb-4">{profileData.email}</p>
+          <div className="flex gap-2 justify-center mb-4">
+            <span className="badge badge-info">{user?.role?.toUpperCase()}</span>
+            {twoFAEnabled && <span className="badge badge-success">2FA ✓</span>}
+          </div>
+          <div className="grid gap-2">
+            <button 
+              className="btn btn-primary w-full"
+              onClick={() => setEditing(!editing)}
+            >
+              {editing ? '✕ Cancel' : '✏️ Edit Profile'}
+            </button>
+            <button className="btn btn-danger w-full" onClick={onLogout}>
+              🚪 Logout
+            </button>
+          </div>
+        </div>
+        
+        <div className="card mt-6">
+          <h3 className="text-lg font-bold mb-4">Security</h3>
+          <div className="grid gap-3">
+            <div className="flex items-center justify-between p-3" style={{ background: 'var(--bg-tertiary)', borderRadius: '8px' }}>
+              <div>
+                <div className="font-semibold text-sm">Two-Factor Authentication</div>
+                <div className="text-xs text-secondary">
+                  {twoFAEnabled ? 'Enabled' : 'Protect your account'}
+                </div>
+              </div>
+              {twoFAEnabled ? (
+                <span className="badge badge-success">Active</span>
+              ) : (
+                <button className="btn btn-sm btn-primary" onClick={enable2FA}>
+                  Enable
+                </button>
+              )}
+            </div>
+            
+            <div className="flex items-center justify-between p-3" style={{ background: 'var(--bg-tertiary)', borderRadius: '8px' }}>
+              <div>
+                <div className="font-semibold text-sm">Login History</div>
+                <div className="text-xs text-secondary">Last login: Today at 10:42 AM</div>
+              </div>
+              <button className="btn btn-sm btn-secondary">View</button>
+            </div>
+            
+            <button className="btn btn-secondary w-full">
+              🔐 Change Password
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div className="col-span-2">
+        <div className="card">
+          <h3 className="text-xl font-bold mb-6">Profile Information</h3>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="text-sm font-semibold mb-2 block">Full Name</label>
+              <input 
+                type="text"
+                className="input"
+                value={profileData.name}
+                onChange={e => setProfileData(prev => ({ ...prev, name: e.target.value }))}
+                disabled={!editing}
+              />
+            </div>
+            
+            <div>
+              <label className="text-sm font-semibold mb-2 block">Email</label>
+              <input 
+                type="email"
+                className="input"
+                value={profileData.email}
+                onChange={e => setProfileData(prev => ({ ...prev, email: e.target.value }))}
+                disabled={!editing}
+              />
+            </div>
+            
+            <div>
+              <label className="text-sm font-semibold mb-2 block">Phone</label>
+              <input 
+                type="tel"
+                className="input"
+                value={profileData.phone}
+                onChange={e => setProfileData(prev => ({ ...prev, phone: e.target.value }))}
+                disabled={!editing}
+              />
+            </div>
+            
+            <div>
+              <label className="text-sm font-semibold mb-2 block">Location</label>
+              <input 
+                type="text"
+                className="input"
+                value={profileData.location}
+                onChange={e => setProfileData(prev => ({ ...prev, location: e.target.value }))}
+                disabled={!editing}
+              />
+            </div>
+            
+            <div className="col-span-2">
+              <label className="text-sm font-semibold mb-2 block">Bio</label>
+              <textarea 
+                className="textarea"
+                value={profileData.bio}
+                onChange={e => setProfileData(prev => ({ ...prev, bio: e.target.value }))}
+                disabled={!editing}
+                rows="3"
+              />
+            </div>
+            
+            <div>
+              <label className="text-sm font-semibold mb-2 block">Skills</label>
+              <input 
+                type="text"
+                className="input"
+                value={profileData.skills}
+                onChange={e => setProfileData(prev => ({ ...prev, skills: e.target.value }))}
+                disabled={!editing}
+              />
+            </div>
+            
+            <div>
+              <label className="text-sm font-semibold mb-2 block">Experience</label>
+              <input 
+                type="text"
+                className="input"
+                value={profileData.experience}
+                onChange={e => setProfileData(prev => ({ ...prev, experience: e.target.value }))}
+                disabled={!editing}
+              />
+            </div>
+          </div>
+          
+          {editing && (
+            <div className="flex gap-3 mt-6">
+              <button className="btn btn-primary" onClick={handleSave}>
+                💾 Save Changes
+              </button>
+              <button className="btn btn-secondary" onClick={() => setEditing(false)}>
+                Cancel
+              </button>
+            </div>
+          )}
+        </div>
+        
+        <div className="card mt-6">
+          <h3 className="text-xl font-bold mb-4">Activity Stats</h3>
+          <div className="grid grid-cols-4 gap-4">
+            <div className="text-center p-4" style={{ background: 'var(--bg-tertiary)', borderRadius: '8px' }}>
+              <div className="text-2xl font-bold text-accent">1,247</div>
+              <div className="text-xs text-muted mt-1">Applications</div>
+            </div>
+            <div className="text-center p-4" style={{ background: 'var(--bg-tertiary)', borderRadius: '8px' }}>
+              <div className="text-2xl font-bold text-success">68.5%</div>
+              <div className="text-xs text-muted mt-1">Success Rate</div>
+            </div>
+            <div className="text-center p-4" style={{ background: 'var(--bg-tertiary)', borderRadius: '8px' }}>
+              <div className="text-2xl font-bold text-purple">156</div>
+              <div className="text-xs text-muted mt-1">CVs Generated</div>
+            </div>
+            <div className="text-center p-4" style={{ background: 'var(--bg-tertiary)', borderRadius: '8px' }}>
+              <div className="text-2xl font-bold text-warning">89</div>
+              <div className="text-xs text-muted mt-1">Active Jobs</div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="card mt-6">
+          <h3 className="text-xl font-bold mb-4">Download Sema-Bot Apps</h3>
+          <div className="download-grid">
+            <div className="download-card" onClick={() => {
+              addToast('info', 'Download Started', 'Sema-Bot for Windows is downloading...');
+              logger.info('Windows app download initiated');
+            }}>
+              <span className="download-icon">🪟</span>
+              <div className="download-platform">Windows</div>
+              <div className="download-version">v1.0.2 • 64-bit</div>
+              <button className="btn btn-primary btn-sm">
+                ⬇️ Download .exe
+              </button>
+            </div>
+            
+            <div className="download-card" onClick={() => {
+              addToast('info', 'Download Started', 'Sema-Bot for Android is downloading...');
+              logger.info('Android app download initiated');
+            }}>
+              <span className="download-icon">🤖</span>
+              <div className="download-platform">Android</div>
+              <div className="download-version">v1.0.2 • APK</div>
+              <button className="btn btn-success btn-sm">
+                ⬇️ Download .apk
+              </button>
+            </div>
+            
+            <div className="download-card" onClick={() => {
+              addToast('info', 'Download Started', 'Sema-Bot for Linux is downloading...');
+              logger.info('Linux app download initiated');
+            }}>
+              <span className="download-icon">🐧</span>
+              <div className="download-platform">Linux</div>
+              <div className="download-version">v1.0.2 • AppImage</div>
+              <button className="btn btn-secondary btn-sm">
+                ⬇️ Download .AppImage
+              </button>
+            </div>
+          </div>
+          
+          <div className="card mt-4" style={{ background: 'rgba(6, 182, 212, 0.1)', borderColor: 'var(--accent)' }}>
+            <div className="text-sm font-semibold mb-2 text-accent">📱 Mobile & Desktop Sync</div>
+            <div className="text-sm text-secondary">
+              All your data syncs automatically across devices. Install the app on multiple platforms and stay connected wherever you go.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* 2FA Setup Modal */}
+      {showQR && (
+        <div className="modal-overlay" onClick={() => setShowQR(false)}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <div className="modal-header">
+              <div className="modal-title">Enable Two-Factor Authentication</div>
+              <button className="btn btn-icon btn-secondary" onClick={() => setShowQR(false)}>✕</button>
+            </div>
+            <div className="modal-body">
+              <div className="text-center">
+                <div style={{ 
+                  width: '200px', 
+                  height: '200px', 
+                  margin: '0 auto 24px',
+                  background: 'white',
+                  borderRadius: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '3rem'
+                }}>
+                  📱
+                </div>
+                <p className="text-sm text-secondary mb-4">
+                  Scan this QR code with your authenticator app (Google Authenticator, Authy, etc.)
+                </p>
+                <div className="code-block mb-4">
+                  BACKUP CODE: XXXX-XXXX-XXXX-XXXX
+                </div>
+                <p className="text-xs text-muted">
+                  Save this backup code in a safe place. You'll need it if you lose access to your authenticator app.
+                </p>
+              </div>
+            </div>
+            <div className="modal-footer">
+              <button className="btn btn-secondary" onClick={() => setShowQR(false)}>Cancel</button>
+              <button className="btn btn-primary" onClick={confirm2FA}>
+                ✓ I've Scanned the Code
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// Chama-Chain DeFi Component
+const ChamaChain = ({ addToast }) => {
+  const [balance, setBalance] = useState(null);
+  const [transactions, setTransactions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [showLockModal, setShowLockModal] = useState(false);
+  const [lockAmount, setLockAmount] = useState('');
+  const [lockMilestone, setLockMilestone] = useState('Exam Week');
+  
+  useEffect(() => {
+    loadData();
+  }, []);
+  
+  const loadData = async () => {
+    setLoading(true);
+    try {
+      const [balanceData, txData] = await Promise.all([
+        mockAPI.getChamaBalance(),
+        mockAPI.getChamaTransactions()
+      ]);
+      setBalance(balanceData);
+      setTransactions(txData);
+    } catch (err) {
+      logger.error('Failed to load Chama data', err);
+      addToast('error', 'Error', 'Failed to load blockchain data');
+    } finally {
+      setLoading(false);
+    }
+  };
+  
+  const handleLockFunds = async () => {
+    if (!lockAmount || parseFloat(lockAmount) <= 0) {
+      addToast('warning', 'Invalid Amount', 'Please enter a valid amount to lock');
+      return;
+    }
+    
+    try {
+      const result = await mockAPI.lockFunds(parseFloat(lockAmount), lockMilestone);
+      addToast('success', 'Funds Locked', `${lockAmount} CHAMA locked until ${lockMilestone}`);
+      setShowLockModal(false);
+      setLockAmount('');
+      loadData();
+    } catch (err) {
+      logger.error('Failed to lock funds', err);
+      addToast('error', 'Transaction Failed', err.message);
+    }
+  };
+  
+  if (loading) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', padding: '60px' }}>
+        <div className="spinner" style={{ width: '40px', height: '40px' }}></div>
+      </div>
+    );
+  }
+  
+  return (
+    <div>
+      <div className="grid grid-cols-3 gap-6 mb-6">
+        <div className="blockchain-card">
+          <div className="text-sm text-warning font-semibold mb-2">Total Balance</div>
+          <div className="balance-display">
+            {balance.balance.toLocaleString()}
+          </div>
+          <div className="text-sm text-muted">CHAMA Tokens</div>
+        </div>
+        
+        <div className="card">
+          <div className="text-sm text-muted mb-2">Locked Funds</div>
+          <div className="text-3xl font-bold text-danger">
+            {balance.locked.toLocaleString()}
+          </div>
+          <div className="text-xs text-muted mt-1">Until milestone release</div>
+        </div>
+        
+        <div className="card">
+          <div className="text-sm text-muted mb-2">Available</div>
+          <div className="text-3xl font-bold text-success">
+            {balance.available.toLocaleString()}
+          </div>
+          <div className="text-xs text-muted mt-1">Ready to use</div>
+        </div>
+      </div>
+      
+      <div className="grid grid-cols-2 gap-6 mb-6">
+        <div className="card">
+          <h3 className="text-xl font-bold mb-4">Next Milestone Release</h3>
+          <div className="blockchain-card">
+            <div className="text-lg font-bold text-warning mb-2">{balance.nextMilestone}</div>
+            <div className="text-3xl font-extrabold mb-2">{balance.daysUntilRelease} Days</div>
+            <div className="progress-bar">
+              <div 
+                className="progress-bar-fill" 
+                style={{ width: `${(30 - balance.daysUntilRelease) / 30 * 100}%` }}
+              ></div>
+            </div>
+            <div className="text-sm text-muted mt-2">
+              Pending releases: {balance.pendingReleases}
+            </div>
+          </div>
+        </div>
+        
+        <div className="card">
+          <h3 className="text-xl font-bold mb-4">Quick Actions</h3>
+          <div className="grid gap-3">
+            <button 
+              className="btn btn-primary w-full"
+              onClick={() => setShowLockModal(true)}
+            >
+              🔒 Lock Funds
+            </button>
+            <button className="btn btn-secondary w-full">
+              🗳️ Vote on Release
+            </button>
+            <button className="btn btn-secondary w-full">
+              📊 View Smart Contract
+            </button>
+            <button className="btn btn-secondary w-full">
+              💸 Request Withdrawal
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div className="card">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-xl font-bold">Transaction History</h3>
+          <div className="flex gap-2">
+            <button 
+              className="btn btn-sm btn-secondary"
+              onClick={() => {
+                exportToJSON(transactions, 'chama-transactions.json');
+                addToast('success', 'Export Complete', 'Transactions exported to JSON');
+              }}
+            >
+              💾 Export
+            </button>
+            <button className="btn btn-sm btn-primary" onClick={loadData}>
+              🔄 Refresh
+            </button>
+          </div>
+        </div>
+        
+        {transactions.map(tx => (
+          <div key={tx.id} className="transaction-item">
+            <div className="flex items-center gap-3">
+              <div style={{ 
+                width: '40px', 
+                height: '40px', 
+                borderRadius: '50%',
+                background: tx.type === 'deposit' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '1.2rem'
+              }}>
+                {tx.type === 'deposit' ? '↓' : '↑'}
+              </div>
+              <div>
+                <div className="font-semibold text-sm">
+                  {tx.type === 'deposit' ? 'Deposit' : 'Withdrawal'}
+                </div>
+                <div className="text-xs text-muted font-mono">
+                  {new Date(tx.date).toLocaleDateString()}
+                </div>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className={`font-bold ${tx.type === 'deposit' ? 'text-success' : 'text-danger'}`}>
+                {tx.type === 'deposit' ? '+' : '-'}{tx.amount.toLocaleString()} CHAMA
+              </div>
+              <span className="badge badge-success text-xs">{tx.status}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      
+      <div className="card mt-6">
+        <h3 className="text-xl font-bold mb-4">How Chama-Chain Works</h3>
+        <div className="grid grid-cols-3 gap-4">
+          <div className="text-center p-4" style={{ background: 'var(--bg-tertiary)', borderRadius: '12px' }}>
+            <div className="text-3xl mb-3">🔒</div>
+            <div className="font-semibold mb-2">Lock Funds</div>
+            <div className="text-sm text-secondary">
+              Deposit tokens into the smart contract with a specific milestone
+            </div>
+          </div>
+          <div className="text-center p-4" style={{ background: 'var(--bg-tertiary)', borderRadius: '12px' }}>
+            <div className="text-3xl mb-3">🗳️</div>
+            <div className="font-semibold mb-2">DAO Voting</div>
+            <div className="text-secondary text-sm">
+              Group members vote on whether milestone conditions are met
+            </div>
+          </div>
+          <div className="text-center p-4" style={{ background: 'var(--bg-tertiary)', borderRadius: '12px' }}>
+            <div className="text-3xl mb-3">💸</div>
+            <div className="font-semibold mb-2">Auto Release</div>
+            <div className="text-sm text-secondary">
+              Funds automatically released when milestone is reached or voted upon
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* Lock Funds Modal */}
+      {showLockModal && (
+        <div className="modal-overlay" onClick={() => setShowLockModal(false)}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <div className="modal-header">
+              <div className="modal-title">Lock Funds</div>
+              <button className="btn btn-icon btn-secondary" onClick={() => setShowLockModal(false)}>✕</button>
+            </div>
+            <div className="modal-body">
+              <div className="mb-4">
+                <label className="text-sm font-semibold mb-2 block">Amount to Lock (CHAMA)</label>
+                <input 
+                  type="number"
+                  className="input"
+                  value={lockAmount}
+                  onChange={e => setLockAmount(e.target.value)}
+                  placeholder="0.00"
+                  min="0"
+                  max={balance.available}
+                  step="0.01"
+                />
+                <div className="text-xs text-muted mt-1">
+                  Available: {balance.available.toLocaleString()} CHAMA
+                </div>
+              </div>
+              
+              <div className="mb-4">
+                <label className="text-sm font-semibold mb-2 block">Milestone</label>
+                <select 
+                  className="select"
+                  value={lockMilestone}
+                  onChange={e => setLockMilestone(e.target.value)}
+                >
+                  <option value="Exam Week">Exam Week</option>
+                  <option value="End of Semester">End of Semester</option>
+                  <option value="Graduation">Graduation</option>
+                  <option value="Custom Goal">Custom Goal</option>
+                </select>
+              </div>
+              
+              <div className="card" style={{ background: 'rgba(245, 158, 11, 0.1)', borderColor: 'var(--warning)' }}>
+                <div className="text-sm font-semibold mb-2 text-warning">⚠️ Important</div>
+                <div className="text-sm text-secondary">
+                  Locked funds cannot be withdrawn until the milestone is reached or approved by DAO vote. 
+                  This action is irreversible.
+                </div>
+              </div>
+            </div>
+            <div className="modal-footer">
+              <button className="btn btn-secondary" onClick={() => setShowLockModal(false)}>Cancel</button>
+              <button className="btn btn-warning" onClick={handleLockFunds}>
+                🔒 Lock {lockAmount || '0'} CHAMA
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 // Login Component
 const Login = ({ onLogin, addToast }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [show2FA, setShow2FA] = useState(false);
+  const [otp, setOtp] = useState(['', '', '', '', '', '']);
+  const [pendingAuth, setPendingAuth] = useState(null);
+  const otpRefs = useRef([]);
   
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -1659,8 +2743,14 @@ const Login = ({ onLogin, addToast }) => {
     
     try {
       const result = await mockAPI.login(email, password);
-      onLogin(result.user, result.token);
-      addToast('success', 'Welcome!', 'Login successful');
+      if (result.requires2FA) {
+        setShow2FA(true);
+        setPendingAuth(result);
+        addToast('info', '2FA Required', 'Enter your 6-digit authentication code');
+      } else {
+        onLogin(result.user, result.token);
+        addToast('success', 'Welcome!', 'Login successful');
+      }
     } catch (err) {
       logger.security('Login failed', { email, error: err.message });
       addToast('error', 'Login Failed', err.message);
@@ -1668,6 +2758,119 @@ const Login = ({ onLogin, addToast }) => {
       setLoading(false);
     }
   };
+  
+  const handleOtpChange = (index, value) => {
+    if (!/^\d*$/.test(value)) return;
+    
+    const newOtp = [...otp];
+    newOtp[index] = value.slice(-1);
+    setOtp(newOtp);
+    
+    if (value && index < 5) {
+      otpRefs.current[index + 1]?.focus();
+    }
+  };
+  
+  const handleOtpKeyDown = (index, e) => {
+    if (e.key === 'Backspace' && !otp[index] && index > 0) {
+      otpRefs.current[index - 1]?.focus();
+    }
+  };
+  
+  const verify2FA = async () => {
+    const code = otp.join('');
+    if (code.length !== 6) {
+      addToast('warning', 'Invalid Code', 'Please enter all 6 digits');
+      return;
+    }
+    
+    setLoading(true);
+    try {
+      await mockAPI.verify2FA(code);
+      onLogin(pendingAuth.user, pendingAuth.token);
+      addToast('success', 'Welcome!', 'Authentication successful');
+    } catch (err) {
+      logger.security('2FA verification failed', { code, error: err.message });
+      addToast('error', '2FA Failed', err.message);
+      setOtp(['', '', '', '', '', '']);
+      otpRefs.current[0]?.focus();
+    } finally {
+      setLoading(false);
+    }
+  };
+  
+  if (show2FA) {
+    return (
+      <div style={{ 
+        minHeight: '100vh', 
+        display: 'flex', 
+        alignItems: 'center', 
+        justifyContent: 'center',
+        padding: '24px'
+      }}>
+        <div className="card" style={{ width: 'min(450px, 100%)', maxWidth: '450px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+            <div style={{ fontSize: '48px', marginBottom: '16px' }}>🔐</div>
+            <h1 className="text-2xl font-extrabold mb-2">Two-Factor Authentication</h1>
+            <p className="text-secondary text-sm">Enter the 6-digit code from your authenticator app</p>
+          </div>
+          
+          <div className="otp-input-group">
+            {otp.map((digit, i) => (
+              <input
+                key={i}
+                ref={el => otpRefs.current[i] = el}
+                type="text"
+                inputMode="numeric"
+                maxLength="1"
+                className="otp-input"
+                value={digit}
+                onChange={e => handleOtpChange(i, e.target.value)}
+                onKeyDown={e => handleOtpKeyDown(i, e)}
+                autoFocus={i === 0}
+              />
+            ))}
+          </div>
+          
+          <button 
+            className="btn btn-primary w-full"
+            onClick={verify2FA}
+            disabled={loading || otp.join('').length !== 6}
+          >
+            {loading ? (
+              <>
+                <div className="spinner"></div>
+                <span>Verifying...</span>
+              </>
+            ) : (
+              <>
+                <span>✓</span>
+                <span>Verify Code</span>
+              </>
+            )}
+          </button>
+          
+          <div className="text-center mt-4">
+            <button 
+              className="text-sm text-accent cursor-pointer"
+              onClick={() => {
+                setShow2FA(false);
+                setOtp(['', '', '', '', '', '']);
+                setPendingAuth(null);
+              }}
+              style={{ background: 'none', border: 'none', textDecoration: 'underline' }}
+            >
+              ← Back to login
+            </button>
+          </div>
+          
+          <div className="text-center mt-6 text-xs text-muted">
+            Demo: Enter any 6 digits (e.g., 123456)
+          </div>
+        </div>
+      </div>
+    );
+  }
   
   return (
     <div style={{ 
@@ -1679,7 +2882,7 @@ const Login = ({ onLogin, addToast }) => {
     }}>
       <div className="card" style={{ width: 'min(450px, 100%)', maxWidth: '450px' }}>
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <div style={{ fontSize: '48px', marginBottom: '16px' }}>🤖</div>
+          <div style={{ fontSize: '64px', marginBottom: '16px' }}>🤖</div>
           <h1 className="text-3xl font-extrabold mb-2">Sema-Bot</h1>
           <p className="text-secondary">Autonomous Digital Staff Member</p>
         </div>
@@ -1779,13 +2982,14 @@ const App = () => {
   
   const viewTitles = {
     dashboard: 'Dashboard',
+    bot: 'Internal Bot Assistant',
     applications: 'Job Applications',
     'cv-builder': 'CV Builder',
     safety: 'Safety Reports',
     chama: 'Chama-Chain DeFi',
     settings: 'Settings',
     logs: 'Activity Logs',
-    profile: 'Profile'
+    profile: 'Profile & Downloads'
   };
   
   return (
@@ -1807,14 +3011,35 @@ const App = () => {
         
         <div className="container" style={{ padding: '32px 24px' }}>
           {currentView === 'dashboard' && <Dashboard addToast={addToast} />}
+          {currentView === 'bot' && <InternalBot addToast={addToast} user={user} />}
           {currentView === 'applications' && <Applications addToast={addToast} />}
           {currentView === 'cv-builder' && <CVBuilder addToast={addToast} />}
+          {currentView === 'chama' && <ChamaChain addToast={addToast} />}
           {currentView === 'logs' && <ActivityLogs addToast={addToast} />}
           {currentView === 'settings' && <Settings addToast={addToast} />}
-          {['safety', 'chama', 'profile'].includes(currentView) && (
+          {currentView === 'profile' && <Profile user={user} addToast={addToast} onLogout={handleLogout} />}
+          {currentView === 'safety' && (
             <div className="card">
               <h2 className="text-2xl font-bold mb-4">{viewTitles[currentView]}</h2>
-              <p className="text-secondary">This module is under development. Full functionality coming soon.</p>
+              <p className="text-secondary mb-6">Anonymous safety reporting system with ML-powered hotspot detection.</p>
+              <div className="grid grid-cols-3 gap-4">
+                <div className="card" style={{ background: 'var(--bg-tertiary)' }}>
+                  <div className="text-3xl mb-2">🛡️</div>
+                  <div className="font-semibold mb-1">Anonymous Reporting</div>
+                  <div className="text-sm text-secondary">Submit GBV & safety reports with full anonymity</div>
+                </div>
+                <div className="card" style={{ background: 'var(--bg-tertiary)' }}>
+                  <div className="text-3xl mb-2">📍</div>
+                  <div className="font-semibold mb-1">Hotspot Detection</div>
+                  <div className="text-sm text-secondary">ML algorithms identify risk zones on campus</div>
+                </div>
+                <div className="card" style={{ background: 'var(--bg-tertiary)' }}>
+                  <div className="text-3xl mb-2">👨‍⚕️</div>
+                  <div className="font-semibold mb-1">Verified Counselors</div>
+                  <div className="text-sm text-secondary">NPI-verified mental health professionals</div>
+                </div>
+              </div>
+              <button className="btn btn-primary mt-6">Submit Anonymous Report</button>
             </div>
           )}
         </div>
